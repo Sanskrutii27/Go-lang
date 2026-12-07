@@ -6,10 +6,10 @@ import (
 )
 
 func main() {
-	var investAmount = 1000
-	var interestRate = 5.5
-	var years = 10
+	var investAmount float64 = 1000
+	var interestRate float64 = 5.5
+	var years float64 = 10
 
-	var futureValue = float64(investAmount) * math.Pow(1+interestRate/100, float64(years))
+	var futureValue = investAmount * math.Pow(1+interestRate/100, years)
 	fmt.Println(futureValue)
 }
