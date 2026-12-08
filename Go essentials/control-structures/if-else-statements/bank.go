@@ -18,15 +18,19 @@ func main() {
 		fmt.Println("Your balance is: ", accountBalance)
 	} else if choice == 2 {
 		depositAmount := textInputOutput("Enter amount to deposit: ")
-		accountBalance += depositAmount
-		fmt.Println("Your new balance is: ", accountBalance)
+		if depositAmount <= 0 {
+			outputText("Deposit amount must be greater than zero!")
+		} else {
+			accountBalance += depositAmount
+			fmt.Println("Your new balance is: ", accountBalance)
+		}
 	} else if choice == 3 {
 		withdrawAmount := textInputOutput("Enter amount to withdraw: ")
-		if withdrawAmount <= accountBalance {
+		if withdrawAmount <= accountBalance && withdrawAmount > 0 {
 			accountBalance -= withdrawAmount
 			fmt.Println("Your new balance is: ", accountBalance)
 		} else {
-			outputText("Insufficient funds!")
+			outputText("Enter proper amount to withdraw! It must be greater than zero and less than or equal to your account balance.")
 		}
 	} else {
 		outputText("Exiting the program. Thank you for using Go Bank!")
