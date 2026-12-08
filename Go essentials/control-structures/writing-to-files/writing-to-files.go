@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -20,18 +21,27 @@ func writeBalanceToFile(balance float64) {
 
 }
 
-func getBalanceFromFile() float64 {
-	data, _ := os.ReadFile(accountBalanceFile)
-	balanceText := string(data)
+func getBalanceFromFile() (float64, error) {
+	data, err := os.ReadFile(accountBalanceFile)
+	if err != nil {
+		return 0, errors.New("Failed to find balance file.")
+	}
+	balanceText := string(data) // convert the byte slice to a string because []byte work with string
 	balance, _ := strconv.ParseFloat(balanceText, 64)
-	return balance
+	return balance, nil
 }
 
 func main() {
-	var accountBalance float64 = getBalanceFromFile()
+	accountBalance, err := getBalanceFromFile()
+	if err != nil {
+		fmt.Println("ERROR")
+		fmt.Println(err)
+		fmt.Println("---------")
+		panic("sorry cant continue ahead....") // terminate the program if balance file is not found
+	}
 
+	outputText("Welcome to Go Bank!")
 	for { // will run infinitely
-		outputText("Welcome to Go Bank!")
 		outputText("What do you want to do?")
 		outputText("1. Check balance")
 		outputText("2. Deposit money")
