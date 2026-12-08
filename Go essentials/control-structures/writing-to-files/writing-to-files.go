@@ -27,7 +27,12 @@ func getBalanceFromFile() (float64, error) {
 		return 0, errors.New("Failed to find balance file.")
 	}
 	balanceText := string(data) // convert the byte slice to a string because []byte work with string
-	balance, _ := strconv.ParseFloat(balanceText, 64)
+	balance, err := strconv.ParseFloat(balanceText, 64)
+
+	if err != nil {
+		return 0, errors.New("Failed to parse stored balance value.")
+	}
+
 	return balance, nil
 }
 
