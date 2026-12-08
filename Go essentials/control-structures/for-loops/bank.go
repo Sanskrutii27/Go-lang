@@ -2,7 +2,11 @@ package main
 
 import "fmt"
 
-// Go has only one looping construct, the for loop. The for loop can be used in several ways,including as a traditional for loop, a while loop, and an infinite loop.
+/*
+Go has only one looping construct,
+the for loop. The for loop can be used in several ways,including
+as a traditional for loop, a while loop, and an infinite loop
+*/
 func main() {
 	var accountBalance float64 = 1000
 
