@@ -18,6 +18,16 @@ type User struct {
 	createdAt time.Time
 }
 
+func (u *User) outputUserDetails() { //receiver argument is of type User
+	fmt.Println(u.FirstName, u.LastName, u.Birthdate, u.createdAt)
+}
+
+func (u *User) clearUserDetails() { //receiver argument is of type User
+	u.FirstName = ""
+	u.createdAt = time.Time{}
+	u.Birthdate = ""
+}
+
 func main() {
 	var user User = User{
 		FirstName: getUserData("Please enter your first name: "),
@@ -26,11 +36,9 @@ func main() {
 		createdAt: time.Now(),
 	}
 
-	outputUserDetails(&user) // pass the address of the user variable to the function
-}
-
-func outputUserDetails(u *User) { // accepts a pointer to a User struct
-	fmt.Println(u.FirstName, u.LastName, u.Birthdate, u.createdAt)
+	user.outputUserDetails() // call the method on the user variable
+	user.clearUserDetails()  // call the method on the user variable
+	user.outputUserDetails() // call the method on the user variable
 }
 
 func getUserData(promptText string) (value string) {
