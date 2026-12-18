@@ -12,7 +12,7 @@ type Todo struct {
 }
 
 func (todo Todo) Display() {
-	fmt.Println(todo.Text)
+	fmt.Printf("Your todo has the following content:\n\n%v\n\n", todo.Text)
 }
 
 func (todo Todo) Save() error {
