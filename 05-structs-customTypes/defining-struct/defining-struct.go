@@ -5,6 +5,7 @@ import (
 	"time"
 )
 
+// Struct is data grouping mechanism..... diffrent types of data intoone piece of data
 type User struct {
 	FirstName string
 	LastName  string
