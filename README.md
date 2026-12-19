@@ -1,6 +1,6 @@
 # Learning Go
 
-A step-by-step collection of small Go programs written while learning the language. Top-level folders are numbered in learning order, and each sub-folder covers one concept, from "Hello, Go!" up to interfaces, generics, arrays and slices. Most examples build on the one before, so the same programs (an investment calculator, a "Go Bank" CLI, a user/struct example and a notes app) come back with new features as each topic is added.
+A step-by-step collection of small Go programs written while learning the language. Folders are numbered in learning order, and each sub-folder covers one concept, from "Hello, Go!" up to interfaces, generics, arrays and slices. Most examples build on the one before, so the same programs (an investment calculator, a "Go Bank" CLI, a user/struct example and a notes app) come back with new features as each topic is added.
 
 ## Prerequisites
 
@@ -11,17 +11,17 @@ A step-by-step collection of small Go programs written while learning the langua
 Almost every example is its own Go module with a single `main` package. To run one, change into its folder and use `go run .`:
 
 ```bash
-cd "02-Go essentials/user-inputs"
+cd "02-Go essentials/03-user-inputs"
 go run .
 ```
 
 Some folder names contain spaces, so put the path in quotes.
 
 Notes:
-- `01-Getting started/` and `05-structs-customTypes/struct-constructor/` have no `go.mod`, so run the file directly, e.g. `go run "01-Getting started/app.go"`.
+- `01-Getting started/` and `05-structs-customTypes/03-struct-constructor/` have no `go.mod`, so run the file directly, e.g. `go run "01-Getting started/app.go"`.
 - The bank examples that read `balance.txt` must be run **from their own folder**, because they open the file by relative path. If the file is missing they stop with a panic.
 - The notes/todo examples (`Projects/Notes-taking-app`, `06-Interfaces/*`) save JSON files in the folder you run them from.
-- `03-working-with-packages/exporting-importing` uses a third-party package. Run `go mod tidy` (or `go get github.com/Pallinder/go-randomdata`) once before running it.
+- `03-working-with-packages/01-exporting-importing` uses a third-party package. Run `go mod tidy` (or `go get github.com/Pallinder/go-randomdata`) once before running it.
 - `06-Interfaces/02-finishing-interface-preparations` has only the `note` and `todo` packages, no `main.go`, so it cannot be run on its own.
 - `06-Interfaces/04-embedded-interfaces/todo/` contains a stray `main.go` (`package main`) next to `todo.go` (`package todo`). Two packages in one folder fail to build, so remove or move that file before running this example.
 
@@ -29,38 +29,38 @@ Notes:
 
 ```
 .
-├── 01-Getting started/               # Hello world
-├── 02-Go essentials/                 # Variables, input, formatting, functions, control flow
-│   ├── variable-declaration-method-one/
-│   ├── variable-declaration-method-two/
-│   ├── variable-declaration-method-three/
-│   ├── user-inputs/
-│   ├── formatting-floats-in-strings/
-│   ├── functions/
+├── 01-Getting started/                     # Hello world
+├── 02-Go essentials/                       # Control flow, formatting, functions, input, variables
+│   ├── 01-control-structures/
+│   │   ├── if-else-statements/
+│   │   ├── for-loops/
+│   │   ├── infinite-for-loop/
+│   │   ├── switch-case/
+│   │   └── writing-to-files/
+│   ├── 02-formatting-floats-in-strings/
+│   ├── 03-functions/
 │   │   ├── Functions-one/
 │   │   └── function-two/
-│   └── control-structures/
-│       ├── if-else-statements/
-│       ├── for-loops/
-│       ├── infinite-for-loop/
-│       ├── switch-case/
-│       └── writing-to-files/
-├── 03-working-with-packages/         # Multi-file programs and custom packages
-│   ├── splitting-code-files-same-packages/
-│   └── exporting-importing/
-│       └── fileops/
-├── 04-understanding-pointers/        # Pointers and dereferencing
-├── 05-structs-customTypes/           # Structs, methods, constructors, embedding
-│   ├── starting-project/
-│   ├── defining-struct/
-│   ├── struct-pointer/
-│   ├── struct-method/
-│   ├── struct-constructor/
-│   ├── struct-packages/
+│   ├── 03-user-inputs/
+│   ├── 04-variable-declaration-method-one/
+│   ├── 05-variable-declaration-method-three/
+│   └── 06-variable-declaration-method-two/
+├── 03-working-with-packages/               # Multi-file programs and custom packages
+│   ├── 01-exporting-importing/
+│   │   └── fileops/
+│   └── 02-splitting-code-files-same-packages/
+├── 04-understanding-pointers/              # Pointers and dereferencing
+├── 05-structs-customTypes/                 # Structs, methods, constructors, embedding
+│   ├── 01-defining-struct/
+│   ├── 02-starting-project/
+│   ├── 03-struct-constructor/
+│   ├── 04-struct-embading/
 │   │   └── user/
-│   └── struct-embading/
-│       └── user/
-├── 06-Interfaces/                    # Interfaces, `any`, type switches, generics
+│   ├── 05-struct-method/
+│   ├── 06-struct-packages/
+│   │   └── user/
+│   └── 07-struct-pointer/
+├── 06-Interfaces/                          # Interfaces, `any`, type switches, generics
 │   ├── 01-starting-project/
 │   ├── 02-finishing-interface-preparations/
 │   ├── 03-creating-a-first-interface/
@@ -71,17 +71,17 @@ Notes:
 │   └── 08-introducing-generics/
 │       ├── 01-starting-project/
 │       └── 02-understanding-generics/
-├── 07-arrays-slices-maps/            # Arrays and slices
+├── 07-arrays-slices-maps/                  # Arrays and slices
 │   ├── 01-working-with-arrays/
 │   ├── 02-selecting-parts-with-slices/
 │   ├── 03-more-ways-of-selecting/
 │   └── 04-diving-deeper-into-slices/
-└── Projects/                         # Profit calculator exercises and a notes app
+└── Projects/                               # Profit calculator exercises and a notes app
     ├── Profit-Calculator/
     ├── profit-calculator-functions/
     ├── profit-calculator-error-handling/
     └── Notes-taking-app/
-        └── Note/                     # `note` package: Note struct, methods, JSON save
+        └── Note/                           # `note` package: Note struct, methods, JSON save
 ```
 
 ## What each example covers
@@ -92,21 +92,9 @@ Notes:
 |---|---|
 | `01-Getting started/` | The smallest Go program: `package main`, `import "fmt"`, `func main()` |
 
-### 02. Go essentials: investment calculator
+### 02. Go essentials
 
-Each of these computes the future value of an investment (`amount × (1 + rate/100)^years`). Later versions also adjust it for 2.5% inflation.
-
-| Folder | Concept |
-|---|---|
-| `variable-declaration-method-one/` | `var name type = value`, `math.Pow` |
-| `variable-declaration-method-two/` | Declaring several variables at once with `:=` and type inference |
-| `variable-declaration-method-three/` | `const`, combining `var` and `:=`, inflation-adjusted value |
-| `user-inputs/` | Reading user input with `fmt.Scan(&variable)` |
-| `formatting-floats-in-strings/` | `fmt.Sprintf` / `Printf` with `%.1f` to format floats |
-| `functions/Functions-one/` | Custom functions, package-level `const`, returning multiple values |
-| `functions/function-two/` | Named return values and a bare `return` |
-
-### 02. Go essentials: control structures ("Go Bank" CLI)
+#### `01-control-structures/` ("Go Bank" CLI)
 
 A small banking menu: check balance, deposit, withdraw, exit.
 
@@ -118,12 +106,28 @@ A small banking menu: check balance, deposit, withdraw, exit.
 | `switch-case/` | `switch` / `case` / `default`; `return` to leave the loop, because `break` only exits the `switch` |
 | `writing-to-files/` | Saving the balance with `os.WriteFile` and loading it with `os.ReadFile`, `strconv.ParseFloat`, `errors.New`, `panic` |
 
+#### Investment calculator
+
+Each of these computes the future value of an investment (`amount × (1 + rate/100)^years`). Later versions also adjust it for 2.5% inflation.
+
+| Folder | Concept |
+|---|---|
+| `02-formatting-floats-in-strings/` | `fmt.Sprintf` / `Printf` with `%.1f` to format floats |
+| `03-functions/Functions-one/` | Custom functions, package-level `const`, returning multiple values |
+| `03-functions/function-two/` | Named return values and a bare `return` |
+| `03-user-inputs/` | Reading user input with `fmt.Scan(&variable)` |
+| `04-variable-declaration-method-one/` | `var name type = value`, `math.Pow` |
+| `05-variable-declaration-method-three/` | `const`, combining `var` and `:=`, inflation-adjusted value |
+| `06-variable-declaration-method-two/` | Declaring several variables at once with `:=` and type inference |
+
+> The folder numbers here don't follow the order the concepts build on. To learn from simplest to most complex, go: variable declaration one → two → three → user inputs → formatting floats → functions → control structures.
+
 ### 03. Working with packages
 
 | Folder | Concept |
 |---|---|
-| `splitting-code-files-same-packages/` | Splits one `main` package across several files (`communication.go` holds the I/O helpers) |
-| `exporting-importing/` | A custom `fileops` package with exported functions (`WriteFloatToFile`, `GetFloatFromFile`), imported via the module path, plus the third-party package `github.com/Pallinder/go-randomdata` |
+| `01-exporting-importing/` | A custom `fileops` package with exported functions (`WriteFloatToFile`, `GetFloatFromFile`), imported via the module path, plus the third-party package `github.com/Pallinder/go-randomdata` |
+| `02-splitting-code-files-same-packages/` | Splits one `main` package across several files (`communication.go` holds the I/O helpers) |
 
 ### 04. Pointers
 
@@ -137,13 +141,15 @@ Collects a user's first name, last name and birthdate.
 
 | Folder | Concept |
 |---|---|
-| `starting-project/` | Starting point: separate variables, no struct yet |
-| `defining-struct/` | `type User struct { ... }`, struct literals, exported vs. unexported fields, `time.Now()` |
-| `struct-pointer/` | Passing `&user` to a function that takes `*User`; Go dereferences struct fields automatically |
-| `struct-method/` | Methods (functions with a receiver): `outputUserDetails()` and `clearUserDetails()` with pointer receivers so they can change the struct |
-| `struct-constructor/` | A `newUser(...) (*user, error)` constructor that validates input and returns a pointer |
-| `struct-packages/` | Moves the struct into its own `user` package: exported `User`, `NewUser`, `OutputUserDetails`, `ClearUserName`, with unexported fields |
-| `struct-embading/` | Struct embedding: `Admin` embeds `User`, so it gets `User`'s methods; `NewAdmin` constructor |
+| `01-defining-struct/` | `type User struct { ... }`, struct literals, exported vs. unexported fields, `time.Now()` |
+| `02-starting-project/` | Starting point: separate variables, no struct yet |
+| `03-struct-constructor/` | A `newUser(...) (*user, error)` constructor that validates input and returns a pointer |
+| `04-struct-embading/` | Struct embedding: `Admin` embeds `User`, so it gets `User`'s methods; `NewAdmin` constructor |
+| `05-struct-method/` | Methods (functions with a receiver): `outputUserDetails()` and `clearUserDetails()` with pointer receivers so they can change the struct |
+| `06-struct-packages/` | Moves the struct into its own `user` package: exported `User`, `NewUser`, `OutputUserDetails`, `ClearUserName`, with unexported fields |
+| `07-struct-pointer/` | Passing `&user` to a function that takes `*User`; Go dereferences struct fields automatically |
+
+> To learn from simplest to most complex, go: starting project → defining struct → struct pointer → struct method → struct constructor → struct packages → struct embedding.
 
 ### 06. Interfaces and generics
 
@@ -207,7 +213,7 @@ The import path is the module path plus the **folder** name: the module is `gith
 
 | File | Produced by |
 |---|---|
-| `02-Go essentials/control-structures/writing-to-files/balance.txt` | Stored bank balance |
+| `02-Go essentials/01-control-structures/writing-to-files/balance.txt` | Stored bank balance |
 | `03-working-with-packages/*/balance.txt` | Stored bank balance for the package examples |
 | `Projects/profit-calculator-error-handling/results.txt` | Last calculated EBT / profit / ratio |
 | `Projects/Notes-taking-app/<note_title>.json` | One file per saved note |
@@ -215,4 +221,4 @@ The import path is the module path plus the **folder** name: the module is `gith
 
 ## Suggested learning order
 
-01 Getting started → 02 Go essentials (variables → input → formatting → functions → control structures) → Projects: profit calculator → 03 Working with packages → 04 Pointers → 05 Structs → Projects: notes-taking app → 06 Interfaces and generics → 07 Arrays and slices.
+01 Getting started → 02 Go essentials → Projects: profit calculator → 03 Working with packages → 04 Pointers → 05 Structs → Projects: notes-taking app → 06 Interfaces and generics → 07 Arrays and slices.
