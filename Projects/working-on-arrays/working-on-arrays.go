@@ -2,6 +2,12 @@ package main
 
 import "fmt"
 
+type Product struct {
+	id    string
+	title string
+	price float64
+}
+
 func main() {
 	// 1) Create a new array (!) that contains three hobbies you have
 	// 		Output (print) that array in the command line.
@@ -23,5 +29,40 @@ func main() {
 	// 4) Re-slice the slice from (3) and change it to contain the second
 	//		and last element of the original array.
 	fmt.Println("cap main element", cap(mainHobbies))
+	mainHobbies = mainHobbies[1:3]
+	fmt.Println("mainHobbies", mainHobbies)
 
+	//  5. Create a "dynamic array" that contains your course goals (at least 2 goals)
+	courseGoals := []string{"Learn Go!", "Learn all the basics"}
+	fmt.Println("courseGoals", courseGoals)
+
+	//  6. Set the second goal to a different one AND then add a third goal to that existing dynamic array
+	courseGoals[1] = "Learn all the details!"
+	courseGoals = append(courseGoals, "Sanskruti")
+	fmt.Println("courseGoals", courseGoals)
+
+	//  7. Bonus: Create a "Product" struct with title, id, price and create a
+	//     dynamic list of products (at least 2 products).
+	//     Then add a third product to the existing list of products.
+	proudcts := []Product{
+		{
+			"first-product",
+			"A First Product",
+			12.99,
+		},
+		{
+			"second-product",
+			"A Second Product",
+			129.99,
+		},
+	}
+	fmt.Println("proudcts", proudcts)
+
+	newProduct := Product{
+		"third-product",
+		"A Third Product",
+		15.99,
+	}
+	proudcts = append(proudcts, newProduct)
+	fmt.Println("proudcts", proudcts)
 }
